@@ -1,5 +1,19 @@
 import gspread
 from oauth2client.service_account import ServiceAccountCredentials
+scope = [
+    "https://spreadsheets.google.com/feeds",
+    "https://www.googleapis.com/auth/drive"
+]
+
+creds = ServiceAccountCredentials.from_json_keyfile_name(
+    "your_json_file_name.json",
+    scope
+)
+
+client = gspread.authorize(creds)
+
+sheet = client.open("NSE Breakout Output").sheet1
+
 import pandas as pd
 import requests
 import zipfile
